@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101522">
+<title>Real Story AI — Video Maker</title>
+<style>
+:root{--bg:#0b1020;--panel:#151d30;--panel2:#1b2740;--line:#2b3853;--text:#f5f7fb;--muted:#aab6ca;--accent:#8b7cff;--accent2:#41d6c3;--danger:#ffb36b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#27305a 0,transparent 36%),var(--bg);color:var(--text);font:15px system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:760px;margin:auto;padding:18px 15px 42px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.brand{display:flex;gap:11px;align-items:center}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#4b9fff);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 25px #6f64ff44}.brand h1{font-size:18px;margin:0}.brand small{color:var(--muted)}.pill{font-size:11px;color:#c5c0ff;border:1px solid #6259a6;padding:5px 9px;border-radius:20px}
+.hero{padding:20px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(135deg,#202b48,#171d31);margin-bottom:17px}.hero h2{font-size:24px;line-height:1.2;margin:0 0 8px}.hero p{color:var(--muted);line-height:1.5;margin:0}.hero .tag{display:inline-block;margin-top:13px;color:#9cf1e5;background:#1d4549;padding:6px 10px;border-radius:20px;font-size:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:17px;margin:14px 0}.section-title{font-size:16px;font-weight:700;margin:0 0 13px;display:flex;align-items:center;gap:8px}.hint{font-size:12px;color:var(--muted);line-height:1.5}.field{margin:13px 0}.field label{display:block;font-size:13px;color:#dce4f2;margin-bottom:7px;font-weight:600}textarea,input,select{width:100%;background:#0e1628;color:var(--text);border:1px solid #35435f;border-radius:12px;padding:12px;font:inherit;outline:none}textarea:focus,input:focus,select:focus{border-color:var(--accent)}textarea{min-height:145px;resize:vertical;line-height:1.5}select{appearance:auto}.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #3a4864;background:#111a2c;color:#dbe4f4;border-radius:12px;padding:9px 11px;font-size:13px;cursor:pointer}.chip.active{border-color:var(--accent);background:#302b58;color:white}.primary{width:100%;border:0;border-radius:14px;padding:15px 18px;background:linear-gradient(100deg,#8975ff,#4d9cff);color:white;font-size:16px;font-weight:750;cursor:pointer;box-shadow:0 9px 24px #6d62ff33}.secondary{border:1px solid #485777;background:#202b43;color:white;border-radius:11px;padding:10px 13px;font-weight:600;cursor:pointer}.status{display:none;margin-top:13px;padding:13px;border-radius:12px;background:#1b3440;border:1px solid #2e6870;color:#baf5e9;line-height:1.5}.output{display:none}.scene{padding:12px;border:1px solid #33415e;background:#111a2b;border-radius:12px;margin:9px 0}.scene b{color:#c8c0ff}.scene p{margin:6px 0 0;color:#d5deed;line-height:1.5;font-size:13px}.notice{border-left:3px solid var(--danger);background:#33291f;padding:12px;border-radius:8px;color:#ffe0bb;font-size:12px;line-height:1.5}.footer{text-align:center;color:#8391a9;font-size:11px;padding:18px 5px}.hidden{display:none!important}
+@media(max-width:480px){.app{padding:14px 12px 30px}.hero h2{font-size:22px}.card{padding:14px}.grid{gap:9px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top">
+    <div class="brand"><div class="logo">🎬</div><div><h1>Real Story AI</h1><small>AI Real Human Video Maker</small></div></div>
+    <span class="pill">BETA • v1</span>
+  </header>
+
+  <section class="hero">
+    <h2>आपकी कहानी, अब एक फिल्म की तरह।</h2>
+    <p>अपनी कहानी लिखें। उसे सीन, किरदार और वीडियो जनरेशन प्रॉम्प्ट में बदलें। लक्ष्य — असली इंसानों जैसे किरदारों वाली cinematic video.</p>
+    <span class="tag">✦ Real human look · Hindi voice ready · Mobile friendly</span>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">✍️ 1. अपनी कहानी लिखें</h3>
+    <div class="field">
+      <label for="story">Story / कहानी</label>
+      <textarea id="story" placeholder="उदाहरण: एक छोटे शहर में आरव और सिया कॉलेज में मिलते हैं। दोनों को प्यार हो जाता है, लेकिन जिंदगी उन्हें अलग कर देती है..."></textarea>
+      <div class="hint" style="margin-top:6px">आप 2–3 लाइन या पूरी कहानी लिख सकते हैं।</div>
+    </div>
+    <div class="field">
+      <label for="title">वीडियो का नाम (वैकल्पिक)</label>
+      <input id="title" placeholder="जैसे: अधूरी मोहब्बत">
+    </div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">🎭 2. वीडियो सेटिंग</h3>
+    <div class="grid">
+      <div class="field"><label for="language">वीडियो भाषा</label><select id="language"><option value="Hindi">हिंदी</option><option value="Hinglish">Hinglish</option><option value="English">English</option></select></div>
+      <div class="field"><label for="duration">वीडियो की लंबाई</label><select id="duration"><option value="30 seconds">30 सेकंड</option><option value="1 minute">1 मिनट</option><option value="3 minutes" selected>3 मिनट</option><option value="5 minutes">5 मिनट</option><option value="10 minutes">10 मिनट</option></select></div>
+      <div class="field"><label for="ratio">वीडियो स्क्रीन</label><select id="ratio"><option value="9:16 vertical">Reels / Shorts (9:16)</option><option value="16:9 horizontal">YouTube (16:9)</option><option value="1:1 square">Square (1:1)</option></select></div>
+      <div class="field"><label for="voice">आवाज</label><select id="voice"><option>Natural Hindi Male</option><option>Natural Hindi Female</option><option>Story Narrator</option><option>No voice / केवल music</option></select></div>
+    </div>
+    <div class="field"><label>कहानी का मूड</label><div class="chips" id="moods">
+      <button class="chip active" data-value="Romantic">❤️ Romantic</button><button class="chip" data-value="Emotional">🥺 Emotional</button><button class="chip" data-value="Sad">💔 Sad</button><button class="chip" data-value="Comedy">😂 Comedy</button><button class="chip" data-value="Action">🔥 Action</button><button class="chip" data-value="Horror">👻 Horror</button><button class="chip" data-value="Motivational">🌟 Motivational</button>
+    </div></div>
+    <div class="field"><label>किरदारों का लुक</label><div class="chips" id="looks">
+      <button class="chip active" data-value="Photorealistic Indian human actors">🇮🇳 Real Indian Actors</button><button class="chip" data-value="Photorealistic diverse human actors">🌍 Real Human Actors</button>
+    </div></div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">🎥 3. वीडियो बनाएं</h3>
+    <p class="hint">पहले “Story Plan बनाएं” दबाएँ। ऐप आपकी कहानी के लिए सीन और AI video prompt तैयार करेगी। वास्तविक वीडियो रेंडर करने के लिए बाद में सुरक्षित AI video API कनेक्ट करनी होगी।</p>
+    <button class="primary" id="generate">✨ मेरी कहानी का वीडियो प्लान बनाएं</button>
+    <div class="status" id="status" role="status"></div>
+  </section>
+
+  <section class="card output" id="output">
+    <h3 class="section-title">📽️ आपका Story Plan</h3>
+    <div class="field"><label>AI Video Generation Prompt</label><textarea id="prompt" readonly style="min-height:180px"></textarea></div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="secondary" id="copy">📋 Prompt Copy करें</button><button class="secondary" id="download">⬇️ Plan TXT डाउनलोड</button></div>
+    <div style="margin-top:17px"><b>सीन का सुझाव</b><div id="scenes"></div></div>
+  </section>
+
+  <section class="card">
+    <h3 class="section-title">🔌 असली AI वीडियो कनेक्शन</h3>
+    <div class="notice"><b>ध्यान दें:</b> अभी यह शुरुआती ऐप वर्जन कहानी और video-generation prompt तैयार करता है। असली moving video बनाने के लिए Runway, Kling, Veo या किसी दूसरे video-generation provider की API और सुरक्षित backend चाहिए। API key को इस HTML फाइल में डालना सुरक्षित नहीं है।</div>
+    <p class="hint" style="margin-top:12px">अगले चरण में API connection, progress status, generated video preview और MP4 download जोड़े जा सकते हैं।</p>
+  </section>
+  <div class="footer">Real Story AI • Made for iPhone & Android</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let mood='Romantic',look='Photorealistic Indian human actors',lastPlan='';
+document.querySelectorAll('#moods .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#moods .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');mood=b.dataset.value}));
+document.querySelectorAll('#looks .chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#looks .chip').forEach(x=>x.classList.remove('active'));b.classList.add('active');look=b.dataset.value}));
+function splitScenes(story){
+ const sentences=story.split(/[।.!?\n]+/).map(s=>s.trim()).filter(Boolean);
+ if(sentences.length<=1)return [story, 'मुख्य किरदारों के बीच बातचीत और भावनात्मक प्रतिक्रिया', 'कहानी का महत्वपूर्ण मोड़', 'एक प्रभावशाली और भावनात्मक अंतिम दृश्य'];
+ const count=Math.min(8,sentences.length);let out=[];
+ for(let i=0;i<count;i++)out.push(sentences[i]);
+ return out;
+}
+$('generate').addEventListener('click',()=>{
+ const story=$('story').value.trim();
+ if(!story){$('status').style.display='block';$('status').textContent='कृपया पहले अपनी कहानी लिखें।';$('story').focus();return}
+ const title=$('title').value.trim()||'Untitled Story';
+ const lang=$('language').value,duration=$('duration').value,ratio=$('ratio').value,voice=$('voice').value;
+ const scenes=splitScenes(story);
+ const prompt=`Create a ${duration} ${ratio} cinematic live-action short film titled "${title}".\n\nSTORY:\n${story}\n\nVISUAL STYLE:\n${look}; photorealistic real human actors, natural skin texture, realistic facial expressions, believable body movement, cinematic lighting, detailed real-world locations, professional film cinematography. This must be moving live-action video, NOT a slideshow, NOT still photos, NOT cartoon or animation.\n\nMOOD: ${mood}.\nLANGUAGE: ${lang}. Dialogue and narration should sound natural.\nVOICE: ${voice}.\n\nCONTINUITY: Keep each character's face, age, hairstyle, clothing identity and appearance consistent across every scene. Use natural lip-sync for spoken dialogue. Create connected moving shots with establishing shots, medium shots and close-ups. Use realistic ambient sound and suitable background music. Respect the story and do not add unrelated plot points.\n\nSCENE OUTLINE:\n${scenes.map((s,i)=>`${i+1}. ${s}`).join('\n')}\n\nOUTPUT: A coherent, polished, realistic short-film video with smooth scene transitions and clear audio.`;
+ lastPlan=prompt;
+ $('prompt').value=prompt;
+ $('scenes').innerHTML='';
+ scenes.forEach((s,i)=>{const d=document.createElement('div');d.className='scene';const b=document.createElement('b');b.textContent='Scene '+(i+1);const p=document.createElement('p');p.textContent=s;d.append(b,p);$('scenes').append(d)});
+ $('output').style.display='block';$('status').style.display='block';$('status').textContent='आपका Story Plan तैयार है! अभी यह prompt है, rendered video नहीं। असली वीडियो के लिए AI video API कनेक्शन अगला चरण है।';
+ $('output').scrollIntoView({behavior:'smooth',block:'start'});
+});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastPlan);$('status').style.display='block';$('status').textContent='Prompt कॉपी हो गया।'}catch(e){$('prompt').select();document.execCommand('copy');$('status').textContent='Prompt कॉपी करने की कोशिश की गई।'}});
+$('download').addEventListener('click',()=>{const blob=new Blob([lastPlan],{type:'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='real-story-ai-plan.txt';a.click();URL.revokeObjectURL(a.href)});
+</script>
+</body>
+</html>
